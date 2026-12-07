@@ -1,0 +1,9 @@
+{
+  "name": "SkeletonPick",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/rkmax/valheim-skeleton-pick",
+  "description": "Choose what your Dead Raiser skeletons come out with: bow, sword and shield, or random like in the normal game.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2351"
+  ]
+}
