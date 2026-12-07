@@ -1,20 +1,32 @@
 # SkeletonPick
 
-Valheim BepInEx mod. Choose the loadout of the skeletons the Dead Raiser staff summons.
+Choose what your Dead Raiser skeletons come out with: bow, sword and shield, or random like in the normal game.
 
-Config file `BepInEx/config/rkmax.SkeletonPick.cfg`, section `General`, key `Mode`:
+## Modes
 
-| Value | Loadout |
+| Mode | Skeleton |
 |---|---|
-| `Random` (default) | vanilla |
+| `Random` (default) | like the normal game |
 | `Archer` | bow |
-| `SwordWood` | sword + wood shield |
-| `SwordBronze` | sword + bronze buckler |
+| `SwordWood` | sword and wood shield |
+| `SwordBronze` | sword and bronze buckler |
 
-The file is watched while the game runs: edit `Mode` and the next summon uses it. A message shows the new mode.
+Change `Mode` while you play and the next summon uses it. A message shows the new mode.
 
-Client only, other players need nothing. The mod picks the skeleton's ZDO seed, so everyone sees the same loadout.
+Other players don't need the mod and they see the same skeleton you summoned.
+
+## Install
+
+Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). Put `SkeletonPick.dll` in `BepInEx/plugins`.
+
+Settings: `BepInEx/config/rkmax.SkeletonPick.cfg`, key `Mode`.
+
+## Build
+
+```sh
+dotnet build src/SkeletonPick -c Release -p:Deploy=true   # close the game first
+```
 
 ## Credits
 
-Original mod. Written from scratch against Valheim's own code; not based on or inspired by another mod.
+Original mod: made from scratch, not based on or inspired by any other mod.
