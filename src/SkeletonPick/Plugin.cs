@@ -80,17 +80,24 @@ public class Plugin : BaseUnityPlugin
         _lastMode = mode;
         Log.LogInfo($"Mode changed to {mode}");
         if (Player.m_localPlayer != null && MessageHud.instance != null)
-            MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, "Esqueletos: " + Label(mode));
+            MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, Text.T("Skeletons: ", "Esqueletos: ") + Label(mode));
     }
 
     private static string Label(string mode)
     {
         switch (mode)
         {
-            case "Archer": return "Arquero";
-            case "SwordWood": return "Espada + escudo de madera";
-            case "SwordBronze": return "Espada + buckler de bronce";
-            default: return "Aleatorio";
+            case "Archer": return Text.T("Archer", "Arquero");
+            case "SwordWood": return Text.T("Sword + ", "Espada + ") + ItemName("ShieldWood");
+            case "SwordBronze": return Text.T("Sword + ", "Espada + ") + ItemName("ShieldBronzeBuckler");
+            default: return Text.T("Random", "Aleatorio");
         }
+    }
+
+    // The game's own name for the item, so it follows the game's language.
+    private static string ItemName(string prefab)
+    {
+        ItemDrop item = ObjectDB.instance?.GetItemPrefab(prefab)?.GetComponent<ItemDrop>();
+        return item == null ? prefab : Localization.instance.Localize(item.m_itemData.m_shared.m_name);
     }
 }
